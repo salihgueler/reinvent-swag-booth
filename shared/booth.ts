@@ -30,7 +30,10 @@ export interface ScanRecord {
 
 export interface BoardState {
   stock: Record<Prize, number>;
+  /** Newest first, at most a screenful. */
   scans: ScanRecord[];
+  /** Every scan recorded so far, used for receipt numbers. */
+  totalScans: number;
 }
 
 export function isPrize(value: string): value is Prize {

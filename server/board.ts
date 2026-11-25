@@ -61,7 +61,7 @@ async function readState(): Promise<BoardState> {
     startKey = page.LastEvaluatedKey;
   } while (startKey);
   scans.sort((a, b) => b.scannedAt.localeCompare(a.scannedAt) || b.id.localeCompare(a.id));
-  return { stock, scans: scans.slice(0, 12) };
+  return { stock, scans: scans.slice(0, 9), totalScans: scans.length };
 }
 
 function send(res: ServerResponse, status: number, type: string, body: string | Buffer): void {
