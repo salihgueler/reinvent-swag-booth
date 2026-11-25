@@ -1,0 +1,171 @@
+:root {
+  --bg: #0f141a;
+  --panel: #18212b;
+  --text: #f2f3f3;
+  --muted: #9aa5b1;
+  --accent: #ff9900;
+  --accent-2: #8c4fff;
+  --ok: #3ddc97;
+  --bad: #ff5d5d;
+  font-family: "Amazon Ember", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 0%, #2a1a4a 0%, var(--bg) 55%);
+}
+
+.board {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 56px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas:
+    "head head"
+    "stock feed";
+  gap: 32px;
+}
+
+header {
+  grid-area: head;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: 56px;
+  line-height: 1.05;
+}
+
+.status {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.status-live {
+  color: var(--ok);
+}
+
+.status-offline {
+  color: var(--bad);
+}
+
+.stock {
+  grid-area: stock;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card,
+.feed {
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.card h2,
+.feed h2 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.count {
+  margin: 12px 0;
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 5px;
+  background: #2b3642;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  transition: width 400ms ease;
+}
+
+.sub {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.card.gone .count,
+.card.gone .sub {
+  color: var(--bad);
+}
+
+.feed {
+  grid-area: feed;
+}
+
+.feed ol {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.feed li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #2b3642;
+  font-size: 20px;
+}
+
+.who {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prize {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.prize-high-five {
+  color: var(--muted);
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar span {
+    transition: none;
+  }
+}
