@@ -34,6 +34,20 @@ For rehearsals, `npm run setup -- --with-policy` creates the app with the policy
 
 `npm run reset` restarts the emulator container, which clears every resource. Run `npm run setup` again after it.
 
+## Run the same app on AWS
+
+The app code doesn't change. Only the environment does: the cloud scripts unset the emulator settings and use your AWS profile (`default` in `us-east-1` unless you set `RIV_CLOUD_PROFILE` and `RIV_CLOUD_REGION`). They stop if the credentials point at the emulator.
+
+```bash
+npm run build
+npm run cloud:setup      # same table, queue, rule and Lambda, plus an IAM role; the queue policy is included
+npm run cloud:board      # board reading the table in AWS, on http://127.0.0.1:5199
+npm run cloud:scan -- Matt
+npm run cloud:teardown   # removes the riv-* resources and the riv-swag-picker-role role
+```
+
+This creates real resources in your account. Run `cloud:teardown` when you're done.
+
 ## Demo beats
 
 1. **The booth app.** Run `npm run setup` on screen. Each numbered step is one AWS CLI call.

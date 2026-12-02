@@ -13,7 +13,11 @@
     "add-policy": "zsh demo/add-policy.sh",
     "reset": "zsh demo/reset.sh",
     "scan": "zsh demo/with-emulator.sh tsx scripts/scan.ts",
-    "board": "zsh demo/with-emulator.sh tsx server/board.ts"
+    "board": "zsh demo/with-emulator.sh tsx server/board.ts",
+    "cloud:setup": "zsh demo/cloud-setup.sh",
+    "cloud:teardown": "zsh demo/cloud-teardown.sh",
+    "cloud:scan": "zsh demo/with-cloud.sh tsx scripts/scan.ts",
+    "cloud:board": "zsh demo/with-cloud.sh tsx server/board.ts"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.700.0",
